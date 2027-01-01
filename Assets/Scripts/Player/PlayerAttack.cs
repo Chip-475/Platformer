@@ -7,7 +7,7 @@ public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] Collider2D hitbox;
 
-    public HashSet<IDamageable> hits = new();
+    public HashSet<IHittable> hits = new();
 
     private void Awake()
     {
@@ -19,9 +19,9 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.gameObject.TryGetComponent(out IDamageable damageable))
+        if (!collision.gameObject.TryGetComponent(out IHittable hittable))
             return;
 
-        hits.Add(damageable);
+        hits.Add(hittable);
     }
 }

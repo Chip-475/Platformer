@@ -16,7 +16,7 @@ MonoBehaviour:
   maxHealth: 5
   attack: 2
   speed: 10
-  jumpForce: 8
-  basicAttackWindup: 0.05
-  basicAttackDuration: 0.3
-  basicAttackCooldown: 0.1
+  jumpForce: 17
+  basicAttackWindup: 0.25
+  basicAttackDuration: 0.09
+  basicAttackCooldown: 0.09

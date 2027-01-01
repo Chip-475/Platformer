@@ -1,13 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
-public class Enemy : MonoBehaviour, IDamageable
+public class Enemy : MonoBehaviour, IHittable
 {
     [SerializeField] EnemyDataSO baseData;
     EnemyDataSO data;
     [Space]
     Rigidbody2D rb;
     BoxCollider2D hitboxCollider;
+
+    public int hp;
 
     private void Awake()
     {
@@ -17,9 +19,14 @@ public class Enemy : MonoBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
         hitboxCollider = GetComponent<BoxCollider2D>();
     }
-
-    public void TakeDamage(int dmg)
+    private void Update()
     {
+        hp = data.health;
+    }
+
+    public void GetHit(int dmg)
+    {
+        Debug.Log("HIT");
         data.health -= dmg;
         data.health = Mathf.Clamp(data.health, 0, data.maxHealth);
 
